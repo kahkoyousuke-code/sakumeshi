@@ -1,6 +1,4 @@
-# CLAUDE.md
-
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+# サクメシ — CLAUDE.md
 
 ## Commands
 
@@ -14,14 +12,7 @@ npm run seo:fetch   # Search Console から検索パフォーマンスを取得�
 npm run seo:report  # 取得結果から「次にどこを直すか」の一覧を Markdown で出す
 ```
 
-テストは Vitest で `src/lib/` のロジックのみ（UI・API route 自体のテストは無い）。
-
-- `nutrition.test.ts`：`calcNutrition` / `assessPace`
-- `validate.test.ts`：`validateAnswers`（API の入力チェック）
-- `rate-limit.test.ts`：`getClientIp` / `checkRateLimit`（メモリ方式・Upstash 方式・障害時のフォールバック）
-- `affiliate.test.ts`：Amazon の検索リンク・商品リンク（ASIN）の組み立て
-- `recommendedItems.test.ts`：`pickRecommendedItems`（回答による出し分け）と `COLUMN_AFFILIATES` の参照整合性
-- `columns.test.ts`：`COLUMNS` の slug 重複・`related` の参照切れ・全記事がいずれかのカテゴリに入っているか
+テストは Vitest で `src/lib/` のロジックのみ（UI・API route 自体のテストは無い）。コラムを足したら `columns.test.ts`（slug重複・`related` の参照切れ・カテゴリ漏れ）が通るか確認する。
 
 ## 環境変数
 
@@ -75,10 +66,6 @@ npm run seo:report  # 取得結果から「次にどこを直すか」の一覧�
 ### コンポーネント構成
 
 - **`StepForm`**：`src/lib/constants.ts` の `FORM_STEPS` 配列が質問定義のシングルソース。質問を追加・変更するにはここを編集する。
-- **`ResultTabs`**：7日間メニューをタブ切替で表示、各食事に1食差し替えボタン付き。
-- **`DonutChart`**：PFC バランスを円グラフで描画。
-- **`MealCard`**：食事1件の表示。
-- **`MealDeliveryBox`**：宅食（ASP アフィリエイト）の広告枠。`src/lib/mealDelivery.ts` の `activeMealDeliveryServices()` から案件を取得。結果ページとコラム記事末尾で共通利用。提携済み案件がなければ描画しない。
 
 ### コラム
 
@@ -148,16 +135,7 @@ canonical（`metadataBase` からのルート相対パス）と `openGraph` / `t
 
 ### スタイリング
 
-Tailwind CSS v4。カラーは CSS 変数で管理：
-
-```css
---primary: #4CAF50   /* メインカラー（グリーン） */
---primary-light: rgba(76, 175, 80, 0.1)
---secondary: #66BB6A
---accent: #2E7D32
-```
-
-Tailwind クラスで `text-[var(--primary)]` のように参照する。
+Tailwind CSS v4。カラーは `src/styles/globals.css` の CSS 変数で管理し、`text-[var(--primary)]` のように参照する。
 
 ### アフィリエイト
 
