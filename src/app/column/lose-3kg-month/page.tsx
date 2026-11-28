@@ -174,7 +174,7 @@ export default function Lose3kgMonth() {
             食事を変えると、最初の数日で1〜2kg落ちることがよくあります。ここで「いけそう」と思うと、あとで必ず裏切られます。
           </p>
           <p>
-            <strong>初期の減少は主に水分</strong>だからです。糖質の摂取を減らすと、体内に貯蔵されていたグリコーゲンが減り、それとセットで保持されていた水分も抜けます。塩分を控えた分のむくみも同時に引きます。
+            <strong>初期の減少は主に水分</strong>だからです。糖質の摂取を減らすと、体内に貯蔵されていたグリコーゲンが減り、それとセットで保持されていた水分も抜けます。塩分を控えた分のむくみも同時に引きます（塩分と水分の関係は<a href="/column/salt-swelling" className="text-green-700 underline hover:no-underline">むくみと塩分の記事</a>で詳しく書いています）。
           </p>
           <div className="space-y-2">
             {[

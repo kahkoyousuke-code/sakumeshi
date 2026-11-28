@@ -6,14 +6,15 @@ import { columnMetadata } from "@/lib/metadata";
 export const metadata: Metadata = columnMetadata("salt-swelling", {
   title: "体重が一晩で2kg増えた｜むくみと塩分の関係を正しく理解する | サクメシ",
   description:
-    "一晩・1日で体重が2kg増えるのは脂肪ではなく水分です。食べすぎた分が脂肪で何kgになるかの早見表、塩分でむくむ仕組み、戻るまでの日数と翌日のリセット方法を解説します。",
+    "一晩・1日で体重が2kg増えるのは脂肪ではなく水分です。塩分1gで約110gの水を溜める計算と塩分量別の早見表、食べすぎた分が脂肪で何kgになるかの目安、戻るまでの日数、翌日のリセット方法を解説します。",
 });
 
 const TOC = [
   { id: "quick", label: "結論：増えた2kgはどうすれば戻る？" },
   { id: "fact", label: "一晩（1日）で増えた2kgは脂肪ではない" },
   { id: "fat-math", label: "食べすぎた分は脂肪で何kg？早見表" },
-  { id: "salt", label: "塩分でむくむ仕組み" },
+  { id: "salt", label: "塩分でむくんで体重が増える仕組み" },
+  { id: "salt-math", label: "塩分で体重は何kg増える？早見表" },
   { id: "timeline", label: "増えた水分が戻るまでの日数" },
   { id: "amount", label: "塩分は1日どれくらいまで？" },
   { id: "reset", label: "食べすぎた翌日のリセット方法" },
@@ -44,10 +45,25 @@ const FAT_TABLE = [
   { surplus: "+1,000kcal", example: "いつもの夕食をラーメン＋餃子＋ビール2杯にした日", fat: "約0.13kg" },
   { surplus: "+2,000kcal", example: "飲み会で飲んで食べて締めのラーメンまで", fat: "約0.26kg" },
   { surplus: "+3,000kcal", example: "食べ放題・旅行先で朝から晩まで食べた", fat: "約0.39kg" },
-  { surplus: "+15,400kcal", example: "（一晩で2kgを脂肪で増やすのに必要な量。ラーメン約20杯分）", fat: "2kg" },
+  { surplus: "+15,400kcal", example: "（一晩で2kgを脂肪で増やすのに必要な量。ラーメン約30杯分）", fat: "2kg" },
+];
+
+const SALT_WATER_TABLE = [
+  { extra: "+3g", example: "いつもの食事にコンビニ弁当を1つ足した日", water: "約0.3kg" },
+  { extra: "+6g", example: "いつもの3食に、汁まで飲むラーメンを1杯足した日（夜食・締めなど）", water: "約0.7kg" },
+  { extra: "+10g", example: "飲み会でつまみを食べて、締めのラーメンまで", water: "約1.1kg" },
+  { extra: "+15g", example: "旅行や連休で、外食が2〜3日続いたときの合計", water: "約1.7kg" },
 ];
 
 const FAQS = [
+  {
+    q: "塩分1gで体重は何グラム増える？",
+    a: "血液など細胞の外にある体液の塩分濃度は約0.9%なので、余分な塩分1gを薄めるには約110gの水が必要になります。汁まで飲むラーメンを1杯追加して約6g多くとれば、最大で約0.7kgの水を抱える計算です。余分な塩分は腎臓が尿として少しずつ出すので、全部が残るわけではなく、1〜3日でおおむね戻ります。",
+  },
+  {
+    q: "ラーメンを食べた次の日に体重が増えるのはなぜ？",
+    a: "汁まで飲むと塩分が5〜7gになり、その塩分を薄めるための水を体が溜めるからです。麺の糖質も水分と一緒に蓄えられ、さらに胃腸の中身の重さも加わります。翌朝0.5〜1.5kg増えるのは珍しくありませんが、脂肪ではないので1〜3日で戻ります。",
+  },
   {
     q: "1日で2キロ増えた。脂肪が増えたの？",
     a: "ほぼ確実に脂肪ではありません。体脂肪を2kg増やすには約15,400kcalの食べすぎが必要で、1日で食べられる量ではないからです。正体は塩分と糖質で溜め込んだ水分と、胃腸の中身です。いつもどおり食べて水を飲んでいれば、1〜3日でおおむね戻ります。",
@@ -222,7 +238,7 @@ export default function SaltSwelling() {
 
       <section>
         <h2 id="salt" className="text-xl font-bold text-green-700 mb-4 pb-2 border-b border-green-100">
-          塩分でむくむ仕組み
+          塩分でむくんで体重が増える仕組み
         </h2>
         <div className="space-y-4">
           <div className="space-y-2">
@@ -248,6 +264,54 @@ export default function SaltSwelling() {
           >
             <SaltFlowDiagram />
           </ColumnFigure>
+        </div>
+      </section>
+
+      <hr className="border-green-100" />
+
+      <section>
+        <h2 id="salt-math" className="text-xl font-bold text-green-700 mb-4 pb-2 border-b border-green-100">
+          塩分で体重は何kg増える？早見表
+        </h2>
+        <div className="space-y-4">
+          <p>
+            血液など細胞の外にある体液の塩分濃度は、約0.9%（点滴に使う生理食塩水とほぼ同じ濃さ）に保たれています。余分に入ってきた塩分も体が同じ濃さまで薄めようとするため、喉が渇いて飲んだ水を手放さず、
+            <strong>塩分1gあたり約110gの水</strong>
+            を抱える計算になります（1g ÷ 0.009 ≒ 111g）。
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border-collapse">
+              <thead>
+                <tr className="bg-green-50">
+                  <th className="text-left p-2 border border-green-100 font-semibold text-green-800">普段より多い塩分</th>
+                  <th className="text-left p-2 border border-green-100 font-semibold text-green-800">イメージ</th>
+                  <th className="text-center p-2 border border-green-100 font-semibold text-green-800">抱える水分</th>
+                </tr>
+              </thead>
+              <tbody className="text-gray-600">
+                {SALT_WATER_TABLE.map((row, i) => (
+                  <tr key={row.extra} className={i % 2 === 1 ? "bg-gray-50" : undefined}>
+                    <td className="p-2 border border-green-100 font-medium whitespace-nowrap">{row.extra}</td>
+                    <td className="p-2 border border-green-100">{row.example}</td>
+                    <td className="p-2 border border-green-100 text-center font-bold text-green-700 whitespace-nowrap">{row.water}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-gray-500">
+            ※ 余分な塩分がすべて体内に残った場合の上限の目安です。実際には腎臓が尿として少しずつ出すので、これより少なくなります。普段より数g多い程度なら、0.5kgに届かないこともあります。いつもの1食をラーメンに置き換えた場合は、普段の1食分（2〜3g）を差し引いた分が上乗せになります。メニューの塩分は店や量で大きく変わります。
+          </p>
+          <p>
+            さらに、糖質と一緒に蓄えられる水分と胃腸の中身も加わります。
+            <strong>飲み会の翌朝の1〜2kg増は、計算上は十分ありえる数字</strong>
+            です。逆に、ラーメンの汁を残して2〜3g減らせば、抱える水も0.2〜0.3kgほど減ります。
+          </p>
+          <p>
+            同じ理屈で、塩分を普段の量に戻せば溜めた水も出ていきます。脂肪の早見表と並べると、
+            <strong>翌朝の増加の大半は水分で説明できる</strong>
+            ことが分かります。
+          </p>
         </div>
       </section>
 
@@ -569,7 +633,7 @@ export default function SaltSwelling() {
         <div className="space-y-4">
           <ol className="space-y-2 bg-green-50 rounded-xl p-4 border border-green-100">
             <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">1.</span><span>一晩で増えた1〜2kgは<strong>ほぼ水分</strong>。脂肪は1日でそこまで増えない</span></li>
-            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">2.</span><span><strong>塩分＋糖質</strong>が重なると水分を溜め込みやすい。1〜3日（数日続いた食べすぎでも1週間以内）で戻る</span></li>
+            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">2.</span><span>塩分1gで<strong>約110gの水</strong>を抱える。<strong>塩分＋糖質</strong>が重なるとさらに溜め込みやすい。溜めた水は1〜3日（数日続いた食べすぎでも1週間以内）で戻る</span></li>
             <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">3.</span><span>ラーメンの汁を残すだけで<strong>2〜3gの減塩</strong>になる</span></li>
             <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">4.</span><span>翌日は<strong>水をしっかり飲み、カリウムを足し、普通に食べる</strong></span></li>
             <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">5.</span><span>測る条件を固定し、<strong>評価は週平均だけ</strong>で行う</span></li>

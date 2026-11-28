@@ -248,7 +248,9 @@ export default function LateNightMeal() {
             ))}
           </div>
           <p className="text-sm text-gray-500">
-            カップ麺は塩分が非常に高く、翌朝のむくみに直結します。どうしても食べるなら<strong>汁を残す</strong>だけで2〜3g減らせます。
+            カップ麺は塩分が非常に高く、翌朝のむくみに直結します。どうしても食べるなら<strong>汁を残す</strong>だけで2〜3g減らせます。翌朝に体重が増えていた場合の考え方は
+            <a href="/column/salt-swelling" className="text-green-700 underline hover:no-underline">体重が一晩で2kg増えた｜むくみと塩分の関係</a>
+            にまとめています。
           </p>
         </div>
       </section>

@@ -329,7 +329,9 @@ export default function WaterIntake() {
           </p>
           <p>
             つまり、水を控えても塩分が多ければむくみます。むしろ水分が不足すると体は水を溜め込む方向に働くので、
-            <strong>控えるほど悪化する</strong>という関係になります。
+            <strong>控えるほど悪化する</strong>という関係になります。塩分1gでどれくらいの水を抱えるかは
+            <a href="/column/salt-swelling#salt-math" className="text-green-700 underline hover:no-underline">体重が一晩で2kg増えた｜むくみと塩分の関係</a>
+            で計算しています。
           </p>
           <div className="space-y-2">
             {[

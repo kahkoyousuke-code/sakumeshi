@@ -38,6 +38,11 @@ export const SOURCES = {
     publisher: "厚生労働省 健康づくりサポートネット（e-ヘルスネット）",
     url: "https://kennet.mhlw.go.jp/information/information/exercise/s-02-003.html",
   },
+  potassium: {
+    label: "カリウム",
+    publisher: "厚生労働省 健康づくりサポートネット（e-ヘルスネット）",
+    url: "https://kennet.mhlw.go.jp/information/information/keywords/kalium.html",
+  },
   dietaryFiber: {
     label: "食物繊維の必要性と健康",
     publisher: "厚生労働省 健康づくりサポートネット（e-ヘルスネット）",
@@ -133,7 +138,7 @@ const COLUMN_SOURCE_KEYS: Partial<Record<string, SourceKey[]>> = {
   "intermittent-fasting": ["bloodSugar", "dietaryReference", "obesity"],
   "appetite-control": ["bloodSugar", "sleepLifestyle", "protein", "dietaryFiber"],
   "no-exercise-diet": ["energyMetabolism", "obesity", "dietaryReference"],
-  "salt-swelling": ["dietaryReference", "obesity", "nutritionLabel"],
+  "salt-swelling": ["dietaryReference", "potassium", "obesity", "nutritionLabel"],
   "daily-calories": ["dietaryReference", "energyMetabolism", "obesity"],
   "lose-3kg-month": ["obesity", "energyMetabolism", "dietaryReference"],
   "diet-foods": ["dietaryReference", "protein", "dietaryFiber"],
