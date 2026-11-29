@@ -285,10 +285,10 @@ export const COLUMNS: ColumnMeta[] = [
   },
   {
     slug: "daily-calories",
-    title: "1日の摂取カロリーの目安｜自分に必要な数字の出し方",
-    description: "年代・体格別の早見表と、必要カロリーを自分で計算する3ステップ、減らしすぎの危険ラインを解説",
+    title: "1日の摂取・消費カロリーの目安｜自分に必要な数字の出し方",
+    description: "成人男女の1日の消費カロリー（厚労省・年代別）と、自分の摂取カロリーを出す3ステップ、減らしすぎの危険ラインを解説",
     date: "2026-07-26",
-    updated: "2026-09-23",
+    updated: "2026-11-29",
     emoji: "🔢",
     category: "basics",
     related: ["pfc-calculation", "lose-3kg-month", "no-exercise-diet"],

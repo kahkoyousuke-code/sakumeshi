@@ -4,17 +4,18 @@ import ColumnShell from "@/components/column/ColumnShell";
 import { columnMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = columnMetadata("daily-calories", {
-  title: "1日の摂取カロリーの目安｜年代別の早見表と自分の数字の出し方 | サクメシ",
+  title: "1日の摂取・消費カロリーの目安｜男女・年代別の早見表と自分の数字の出し方 | サクメシ",
   description:
-    "「1日1,500kcal」は誰にでも当てはまる数字ではありません。年代・体格別の早見表と、ハリス・ベネディクト式で自分専用の必要カロリーを出す3ステップ、減らしすぎの危険ラインを解説します。",
+    "成人男性・女性の1日の消費カロリーの目安を、厚生労働省の食事摂取基準（2025年版）の表で年代・活動量別に紹介。ダイエット中の摂取カロリーを自分で出す3ステップと、減らしすぎの危険ラインも解説します。",
 });
 
 const TOC = [
   { id: "quick", label: "結論：先に数字だけ知りたい人へ" },
+  { id: "official", label: "成人男性・女性の1日の消費カロリー｜年代・活動量別（厚労省の目安）" },
   { id: "why", label: "「1日1,500kcal」が当てにならない理由" },
   { id: "steps", label: "計算は3ステップで終わる" },
   { id: "example", label: "実際に計算してみる" },
-  { id: "table", label: "年代別・体格別の早見表" },
+  { id: "table", label: "体格別の維持カロリー早見表（計算式・控えめ版）" },
   { id: "women", label: "女性は「−500kcal」が使えないことが多い" },
   { id: "floor", label: "減らしすぎの危険ライン" },
   { id: "experience", label: "92kgの頃に計算して分かったこと" },
@@ -48,7 +49,30 @@ const MALE_TABLE = [
   { body: "180cm / 80kg", values: ["2,260", "2,190", "2,120", "2,050"] },
 ];
 
+/**
+ * Estimated energy requirements (kcal/day), adults, from the MHLW Dietary
+ * Reference Intakes for Japanese (2025), reference table 2.
+ * Columns: activity level low / moderate / high. "—" = not set.
+ */
+const OFFICIAL_TABLE = [
+  { age: "18〜29歳", male: ["2,250", "2,600", "3,000"], female: ["1,700", "1,950", "2,250"] },
+  { age: "30〜49歳", male: ["2,350", "2,750", "3,150"], female: ["1,750", "2,050", "2,350"] },
+  { age: "50〜64歳", male: ["2,250", "2,650", "3,000"], female: ["1,700", "1,950", "2,250"] },
+  { age: "65〜74歳", male: ["2,100", "2,350", "2,650"], female: ["1,650", "1,850", "2,050"] },
+  { age: "75歳以上", male: ["1,850", "2,250", "—"], female: ["1,450", "1,750", "—"] },
+];
+
+const ACTIVITY_LEVELS = ["低い", "ふつう", "高い"];
+
 const FAQS = [
+  {
+    q: "成人男性の1日の消費カロリーはどれくらい？",
+    a: "厚生労働省の食事摂取基準（2025年版）では、30〜49歳の男性は身体活動レベル「低い」で2,350kcal、「ふつう」で2,750kcal、「高い」で3,150kcalです。同じ年代の女性は1,750・2,050・2,350kcalです。いずれも、その年代の平均的な体格の人が体重を保つための目安です。減量の目標カロリーは、この値から引くより、この記事の3ステップで自分の体格から出した維持カロリーを基準に300〜500kcal引くほうが安全です。",
+  },
+  {
+    q: "体脂肪1kgは何カロリー？",
+    a: "約7,700kcalが目安です。1日500kcalの赤字なら約2週間（15〜16日）、1日300kcalなら約26日で体脂肪1kg分になります。1ヶ月で何kg落とせるかは「1ヶ月で3kg痩せるには？」の記事で計算しています。",
+  },
   {
     q: "計算した数字と、アプリで出た数字が違います",
     a: "使っている計算式が違うためです。ハリス・ベネディクト式、国立健康・栄養研究所の式など複数あり、同じ体格でも数百kcalの差が出ます。どれが正解かを探すより、ひとつ選んで固定し、2週間ごとの体重の動きで補正するほうが実用的です。",
@@ -156,7 +180,7 @@ export default function DailyCalories() {
   return (
     <ColumnShell
       slug="daily-calories"
-      h1="1日の摂取カロリーの目安｜自分に必要な数字の出し方"
+      h1="1日の摂取・消費カロリーの目安｜自分に必要な数字の出し方"
       toc={TOC}
       faqs={FAQS}
     >
@@ -186,13 +210,83 @@ export default function DailyCalories() {
               <strong>体重1kgあたり25〜30kcal</strong>
               が維持カロリーの目安です。体重60kgなら約1,500〜1,800kcal、体重80kgなら約2,000〜2,400kcal。
             </p>
+            <p className="text-sm text-gray-700">
+              厚生労働省の目安では、30〜49歳で
+              <strong>男性2,350〜3,150kcal・女性1,750〜2,350kcal</strong>
+              です（活動量によって変わります）。これは平均的な体格の人の値で、活動量を多めに見込んでいるぶん、上のざっくり値より高めに出ます。ダイエットの出発点には、上の控えめな値を使ってください（詳しくは
+              <a href="#official" className="text-green-700 underline hover:no-underline">年代別の表</a>
+              へ）。
+            </p>
           </div>
           <p className="text-sm text-gray-600">
             この「25〜30kcal」は、後述の計算式に一般的な体格を入れて割り戻した幅です。あくまで出発点なので、
-            <a href="#table" className="text-green-700 underline hover:no-underline">年代別の早見表</a>
+            <a href="#table" className="text-green-700 underline hover:no-underline">体格別の早見表</a>
             か
             <a href="#steps" className="text-green-700 underline hover:no-underline">3ステップの計算</a>
             で自分の数字に置き換えてください。年齢と活動量で200〜500kcalは簡単に変わります。
+          </p>
+        </div>
+      </section>
+
+      <hr className="border-green-100" />
+
+      <section>
+        <h2 id="official" className="text-xl font-bold text-green-700 mb-4 pb-2 border-b border-green-100">
+          成人男性・女性の1日の消費カロリー｜年代・活動量別（厚労省の目安）
+        </h2>
+        <div className="space-y-4">
+          <p>
+            体重が増えも減りもしない状態なら、<strong>1日の消費カロリーと維持カロリー（その体重を保てる摂取量）は同じ量</strong>
+            になります。この量は、厚生労働省の「日本人の食事摂取基準（2025年版）」で「推定エネルギー必要量」として、性別・年代・身体活動レベル別に示されています。
+          </p>
+          {([
+            { label: "男性", key: "male" },
+            { label: "女性", key: "female" },
+          ] as const).map((sex) => (
+            <div key={sex.key}>
+              <p className="text-sm font-bold text-gray-700 mb-2">{sex.label}・1日の消費カロリー（kcal）</p>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm border-collapse">
+                  <thead>
+                    <tr className="bg-green-50">
+                      <th className="text-left p-2 border border-green-100 font-semibold text-green-800">年代</th>
+                      {ACTIVITY_LEVELS.map((level) => (
+                        <th key={level} className="text-center p-2 border border-green-100 font-semibold text-green-800 whitespace-nowrap">{level}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="text-gray-600">
+                    {OFFICIAL_TABLE.map((row, i) => (
+                      <tr key={row.age} className={i % 2 === 1 ? "bg-gray-50" : undefined}>
+                        <td className="p-2 border border-green-100 font-medium whitespace-nowrap">{row.age}</td>
+                        {row[sex.key].map((v, j) => (
+                          <td key={ACTIVITY_LEVELS[j]} className="p-2 border border-green-100 text-center whitespace-nowrap">{v}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
+          <p className="text-sm text-gray-500">
+            ※ 単位は kcal/日。出典：厚生労働省「日本人の食事摂取基準（2025年版）」参考表2「推定エネルギー必要量」。その年代の平均的な身長・体重（参照体位）の人の値です。75歳以上は「ふつう」が自立している人、「低い」が自宅にいてほとんど外出しない人に相当し、「高い」は設定されていません。
+          </p>
+          <div className="bg-white rounded-xl p-4 border border-green-100 space-y-2">
+            <p className="text-sm font-bold text-green-700">身体活動レベルの選び方</p>
+            <ul className="space-y-1.5 text-sm text-gray-600">
+              <li>・<strong>低い</strong>：生活の大部分を座って過ごし、静かな活動が中心</li>
+              <li>・<strong>ふつう</strong>：座り仕事が中心だが、職場内の移動や立ち作業・接客、通勤や買い物での歩行、家事、軽いスポーツのどれかを含む</li>
+              <li>・<strong>高い</strong>：移動や立ち作業が多い仕事をしている、またはスポーツなど活発な運動習慣がある</li>
+            </ul>
+          </div>
+          <p>
+            この表の数字は、後半の早見表より<strong>2〜3割高めに出ます</strong>。主な理由は活動量の見込み方の違いです。公的な表は、74歳までは活動レベル「低い」でも基礎代謝の1.5倍を1日の消費量としています（75歳以上は1.4倍）。これに対し、この記事の計算は減量の出発点として控えめに1.2倍で見積もっています。また、公的な表はその年代の平均的な身長・体重の人の値なので、体格が平均から離れている人ほど自分の数字とのずれが大きくなります。
+          </p>
+          <p>
+            公的な表は、日本人の成人で測った消費量をもとにした平均値なので、実態に近い数字です。一方、この記事の1.2倍は、減量中に「食べすぎ」の方向へ外さないための、安全寄りの見積もりです。
+            <strong>目標カロリーを決めるなら、控えめな数字から始めて、2週間の体重の動きで上げ下げする</strong>
+            ほうが失敗しにくいです。公的な表は「自分の数字が極端に外れていないか」を確かめる物差しとして使ってください。
           </p>
         </div>
       </section>
@@ -297,6 +391,9 @@ export default function DailyCalories() {
           <p className="text-sm text-gray-500">
             迷ったら<strong>低めを選ぶ</strong>のが安全です。人は自分の活動量を多めに見積もりがちで、高い係数を選ぶと「食べていいはずなのに減らない」状態になります。
           </p>
+          <p className="text-sm text-gray-500">
+            ※ この係数は、厚労省の表の「低い・ふつう・高い」とは別の物差しです。この計算では上の3つから選んでください。
+          </p>
         </div>
       </section>
 
@@ -311,7 +408,7 @@ export default function DailyCalories() {
             <p className="text-sm font-bold text-gray-800">例1：35歳女性・身長160cm・体重60kg・ほぼ運動しない</p>
             <ul className="space-y-1.5 text-sm text-gray-600">
               <li>・BMR ＝ 447.59 ＋（9.25×60）＋（3.10×160）−（4.33×35） ＝ <strong>約1,347kcal</strong></li>
-              <li>・TDEE ＝ 1,347 × 1.2 ＝ <strong>約1,616kcal</strong>（この量なら体重は変わらない）</li>
+              <li>・TDEE ＝ 1,347 × 1.2 ＝ <strong>約1,616kcal</strong>（計算上の維持カロリー。控えめな見積もり）</li>
               <li>・−500kcal だと 1,116kcal で下限割れ → <strong>−300kcal の 約1,316kcal</strong> に設定</li>
             </ul>
           </div>
@@ -348,7 +445,7 @@ export default function DailyCalories() {
 
       <section>
         <h2 id="table" className="text-xl font-bold text-green-700 mb-4 pb-2 border-b border-green-100">
-          年代別・体格別の早見表
+          体格別の維持カロリー早見表（計算式・控えめ版）
         </h2>
         <div className="space-y-6">
           <p>
@@ -432,6 +529,9 @@ export default function DailyCalories() {
           <p>
             上の女性の表をもう一度見てください。維持カロリーは1,360〜1,740kcalの範囲です。ここから定番の−500kcalを引くと、<strong>860〜1,240kcal</strong>。
             <strong>ほぼ全部が下限の1,200kcalを割り込みます</strong>。
+          </p>
+          <p className="text-sm text-gray-500">
+            ※ ここでの維持カロリーは控えめな計算（係数1.2）の値です。−300kcalを2週間続けてみて減りすぎるようなら、摂取量を厚労省の目安に近づける方向で戻してください。
           </p>
           <ColumnFigure
             caption="女性の維持カロリーから −500kcal すると、ほぼ全部が1,200kcalを割る"
