@@ -69,6 +69,8 @@ npm run seo:report  # 取得結果から「次にどこを直すか」の一覧�
 
 ### コラム
 
+記事を編集する前に `git status` とファイルの更新時刻を確認する。別セッションが編集中らしければ並行して編集せず報告する。
+
 `src/app/column/` 配下に静的ページとして実装。`src/lib/columns.ts` の `COLUMNS` 配列がコラム一覧のシングルソース。新しいコラムを追加するには `COLUMNS` にエントリを追加してから `src/app/column/<slug>/page.tsx` を作成する。
 
 - 各エントリは `related`（記事末尾に表示する関連コラムの slug 配列）が必須。`getRelatedColumns(slug)` が解決し、未解決時は最新3件にフォールバックする。日付降順ソートは `columnsByDateDesc()`（トップの新着・NEW バッジが使う）。
@@ -132,6 +134,9 @@ canonical（`metadataBase` からのルート相対パス）と `openGraph` / `t
   **`seo.config.mjs`** の1枚だけ。記事を足したらそこの `keywords` にも足す
 - レポートが「タイトルを直せ」と言うのは `src/app/column/<slug>/page.tsx` の
   `columnMetadata()` のほう（検索結果に出るのはこちら）
+- GSC の画面操作は Chrome拡張で、プロパティ一覧 → URL検査バーから入る（検査URLを直接開くと失敗する）
+- インデックス登録リクエストで「割り当て超過」が出たら再試行せず、残りURLをメモリに「インデックス登録待ち」として記録して次へ進む
+- GSC データを比較するときは、メモリ内の GSC チェックファイルを日付順に並べて最新を基準にする（MEMORY.md の索引だけに頼らない）
 
 ### スタイリング
 
