@@ -126,7 +126,7 @@ export default function HomePage() {
         </Link>
 
         {/* 所要時間 */}
-        <p className="text-xs text-gray-400">所要時間：約1分／登録不要</p>
+        <p className="text-sm text-gray-500">所要時間：約1分／登録不要</p>
 
         {/* 特徴タグ */}
         <div className="flex flex-wrap justify-center gap-2">
@@ -155,8 +155,8 @@ export default function HomePage() {
                   {step}
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-gray-700">{title}</p>
-                  <p className="text-xs text-gray-500 mt-0.5">{detail}</p>
+                  <p className="text-[15px] font-semibold leading-snug text-gray-800">{title}</p>
+                  <p className="text-sm text-gray-600 mt-0.5">{detail}</p>
                 </div>
               </li>
             ))}
@@ -179,23 +179,23 @@ export default function HomePage() {
                     {emoji}
                   </span>
                   <div>
-                    <p className="text-sm font-semibold text-gray-700">{title}</p>
-                    <p className="text-xs text-gray-500 mt-0.5">{description}</p>
+                    <p className="text-[15px] font-semibold leading-snug text-gray-800">{title}</p>
+                    <p className="text-sm text-gray-600 mt-1">{description}</p>
                   </div>
                 </Link>
               </li>
             ))}
           </ul>
 
-          <p className="mt-5 mb-2 text-xs font-semibold text-gray-400">
+          <p className="mt-6 mb-2 text-sm font-semibold text-gray-500">
             そのほかのコラム
           </p>
-          <ul className="space-y-1.5">
+          <ul className="space-y-2.5">
             {OTHER_COLUMNS.map(({ slug, title, emoji }) => (
               <li key={slug}>
                 <Link
                   href={`/column/${slug}`}
-                  className="block text-xs leading-relaxed text-gray-600 transition-colors duration-200 hover:text-[var(--primary)] hover:underline"
+                  className="block text-sm leading-relaxed text-gray-700 transition-colors duration-200 hover:text-[var(--primary)] hover:underline"
                 >
                   <span className="mr-1" aria-hidden="true">
                     {emoji}
