@@ -20,6 +20,30 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/*
+ * Japanese text needs more leading than Tailwind's Latin-oriented defaults
+ * (text-sm 1.43 / text-xs 1.33 read as cramped on phones). An explicit
+ * leading-* class still overrides these.
+ */
+@theme {
+  --text-xs--line-height: 1.6;
+  --text-sm--line-height: 1.7;
+}
+
+/*
+ * Column articles: the boxes, tables and notes inside the body are written
+ * with text-sm / text-xs, which is smaller than the 15px body copy. Bump them
+ * one step on phones only (sm: variants take over from 640px up).
+ */
+@media (max-width: 639px) {
+  article .text-sm {
+    font-size: 15px;
+  }
+  article .text-xs {
+    font-size: 13px;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
