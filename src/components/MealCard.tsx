@@ -69,7 +69,7 @@ export default function MealCard({ meal, onRegenerate }: MealCardProps) {
       <h4 className="text-lg font-bold text-gray-800">{meal.name}</h4>
 
       {/* PFC */}
-      <div className="flex flex-wrap gap-3 text-xs">
+      <div className="flex flex-wrap gap-x-3 gap-y-1 text-[13px]">
         <span className="text-[var(--primary)] font-semibold">P {meal.protein}g</span>
         <span className="text-[var(--accent)] font-semibold">F {meal.fat}g</span>
         <span className="text-[var(--secondary)] font-semibold">C {meal.carbs}g</span>
@@ -81,17 +81,17 @@ export default function MealCard({ meal, onRegenerate }: MealCardProps) {
       {/* 自炊レシピ */}
       {meal.recipe && (
         <details className="text-sm">
-          <summary className="cursor-pointer text-[var(--primary)] font-medium text-xs">
+          <summary className="cursor-pointer text-[var(--primary)] font-medium text-sm">
             作り方を見る
           </summary>
-          <p className="mt-2 text-gray-600 leading-relaxed text-xs">{meal.recipe}</p>
+          <p className="mt-2 text-gray-700 leading-relaxed text-sm">{meal.recipe}</p>
         </details>
       )}
 
       {/* コンビニ代替 */}
       {meal.convenienceAlt && (
-        <div className="bg-gray-50 rounded-lg px-3 py-2 text-xs text-gray-500">
-          <span className="font-semibold text-gray-600">コンビニ代替：</span>
+        <div className="bg-gray-50 rounded-lg px-3 py-2 text-sm text-gray-600">
+          <span className="font-semibold text-gray-700">コンビニ代替：</span>
           {meal.convenienceAlt}
         </div>
       )}
