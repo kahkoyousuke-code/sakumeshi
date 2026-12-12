@@ -165,10 +165,10 @@ export const COLUMNS: ColumnMeta[] = [
   },
   {
     slug: "protein-intake",
-    title: "タンパク質は1日どれくらい必要？プロテインの活用法も解説",
-    description: "体重別の必要量・食品の選び方・プロテインが必要な人を分かりやすく解説",
+    title: "タンパク質は1日何グラム？男女別の推奨量とプロテインの活用法",
+    description: "厚労省の男女・年代別の推奨量、減量中の体重別の目安、プロテインは1日何杯までかを解説",
     date: "2026-07-19",
-    updated: "2026-09-13",
+    updated: "2026-12-12",
     emoji: "🍗",
     category: "basics",
     related: ["pfc-calculation", "workout-meal-timing", "meal-prep"],

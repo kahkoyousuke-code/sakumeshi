@@ -4,19 +4,20 @@ import ColumnShell from "@/components/column/ColumnShell";
 import { columnMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = columnMetadata("protein-intake", {
-  title: "タンパク質は1日どれくらい必要？体重別の目安とプロテインの活用法 | サクメシ",
+  title: "タンパク質は1日何グラム？男女・年代別の推奨量と減量中の目安 | サクメシ",
   description:
-    "ダイエット中に必要なタンパク質量を体重別に解説。食品100gあたりの含有量一覧、1日の組み立て例、朝食で不足しやすい理由、プロテインの選び方、摂りすぎの注意点まで紹介します。",
+    "タンパク質の1日の推奨量を厚労省の食事摂取基準（2025年版）で男女・年代別に一覧にし、ダイエット中の体重別の目安、食品の含有量、プロテインは1日何杯までかを解説します。",
 });
 
 const TOC = [
   { id: "why", label: "なぜダイエット中こそタンパク質なのか" },
+  { id: "official", label: "タンパク質の1日の推奨量｜男女・年代別の一覧" },
   { id: "standard", label: "「推奨量」と「減量中の目安」は別物" },
   { id: "how-much", label: "1日どれくらい必要？【体重別早見表】" },
   { id: "content", label: "食品に含まれるタンパク質量の一覧" },
   { id: "plan", label: "1日の組み立て例" },
   { id: "morning", label: "不足の原因はだいたい朝食" },
-  { id: "protein-powder", label: "プロテインは必要？不要？" },
+  { id: "protein-powder", label: "プロテインは必要？1日何杯まで？" },
   { id: "toomuch", label: "摂りすぎるとどうなる？" },
   { id: "tips", label: "無理なく増やすコツ" },
   { id: "experience", label: "1日50gだった頃から変えたこと" },
@@ -50,7 +51,23 @@ const FOODS = [
   ]},
 ];
 
+const OFFICIAL_RDA = [
+  { age: "18〜29歳", male: "65g", female: "50g", goal: "13〜20%" },
+  { age: "30〜49歳", male: "65g", female: "50g", goal: "13〜20%" },
+  { age: "50〜64歳", male: "65g", female: "50g", goal: "14〜20%" },
+  { age: "65〜74歳", male: "60g", female: "50g", goal: "15〜20%" },
+  { age: "75歳以上", male: "60g", female: "50g", goal: "15〜20%" },
+];
+
 const FAQS = [
+  {
+    q: "タンパク質は1日何グラム必要？",
+    a: "厚生労働省の食事摂取基準（2025年版）の推奨量は、成人男性で1日60〜65g、成人女性で1日50gです。これは健康を保つための量です。減量中は筋肉を守るために、体重1kgあたり1.2〜1.6gを目安に多めに設定する考え方がよく使われます。たとえば体重60kgなら72〜96gになります。",
+  },
+  {
+    q: "プロテインは1日何杯まで？",
+    a: "決まった杯数はありません。「1日の目安量（体重×1.2〜1.6g）− 食事で摂れている量」を1杯あたりのタンパク質量（約20g）で割った数が杯数の目安です。食事でほぼ足りている人は0杯、朝食が薄い人でも1〜2杯で埋まることが多いです。なお、プロテインは食事の代わりにするものではありません。",
+  },
   {
     q: "1食で40g以上摂っても意味がない、と聞いた",
     a: "1回に使える量には上限があるという考え方はありますが、上限を超えた分がまったく無駄になるわけではありません。それよりも1日の合計を確保するほうが重要です。そのうえで、3〜4回に分けたほうが摂りやすいので、結果的に分散を勧めています。",
@@ -65,7 +82,7 @@ const FAQS = [
   },
   {
     q: "高齢の親にも同じ量が必要？",
-    a: "高齢になると、同じ量のタンパク質から筋肉を作る効率が落ちるとされ、むしろ意識して摂る必要があります。ただし腎機能などの個別事情があるため、量については医師・管理栄養士に相談してください。",
+    a: "高齢になると、同じ量のタンパク質から筋肉を作る効率が落ちるとされ、むしろ意識して摂る必要があります。厚労省の基準でも、65歳以上の推奨量は男性60g・女性50gで、目標量（エネルギー比）の下限は15%に上がります。ただし腎機能など人によって事情が異なるため、量については医師・管理栄養士に相談してください。",
   },
   {
     q: "サラダチキンばかりで飽きた",
@@ -106,7 +123,7 @@ export default function ProteinIntake() {
   return (
     <ColumnShell
       slug="protein-intake"
-      h1="タンパク質は1日どれくらい必要？体重別の目安とプロテインの活用法"
+      h1="タンパク質は1日何グラム必要？男女別の推奨量・体重別の目安とプロテインの活用法"
       toc={TOC}
       ctaLabel="サクメシで高タンパクな食事プランを作る →"
       faqs={FAQS}
@@ -120,6 +137,12 @@ export default function ProteinIntake() {
           のを覚えています。
         </p>
         <p>この記事では、必要量の出し方と、それを現実的に達成する方法を具体的にまとめます。</p>
+        <div className="bg-green-50 rounded-xl p-4 border border-green-100 text-sm space-y-1">
+          <p className="font-bold text-green-700">結論：タンパク質は1日何グラム？</p>
+          <p>・厚労省の推奨量は<strong>成人男性60〜65g、成人女性50g</strong>（健康を保つための量）</p>
+          <p>・ダイエット中の目安は<strong>体重×1.2〜1.6g</strong>（60kgなら72〜96g）</p>
+          <p>・プロテインは<strong>食事で足りない分だけ</strong>。多くの人は0〜2杯で十分</p>
+        </div>
       </div>
 
       <hr className="border-green-100" />
@@ -159,6 +182,56 @@ export default function ProteinIntake() {
       <hr className="border-green-100" />
 
       <section>
+        <h2 id="official" className="text-xl font-bold text-green-700 mb-4 pb-2 border-b border-green-100">
+          タンパク質の1日の推奨量｜男女・年代別の一覧
+        </h2>
+        <div className="space-y-4">
+          <p>
+            まず公的な基準から確認します。厚生労働省の「日本人の食事摂取基準（2025年版）」では、1日のタンパク質の推奨量は
+            <strong>成人男性で60〜65g、成人女性で50g</strong>
+            です。
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border-collapse">
+              <thead>
+                <tr className="bg-green-50">
+                  <th className="text-left p-2 border border-green-100 font-semibold text-green-800">年齢</th>
+                  <th className="text-center p-2 border border-green-100 font-semibold text-green-800">男性の推奨量</th>
+                  <th className="text-center p-2 border border-green-100 font-semibold text-green-800">女性の推奨量</th>
+                  <th className="text-center p-2 border border-green-100 font-semibold text-green-800">目標量（エネルギー比）</th>
+                </tr>
+              </thead>
+              <tbody className="text-gray-600">
+                {OFFICIAL_RDA.map((row, i) => (
+                  <tr key={row.age} className={i % 2 === 1 ? "bg-gray-50" : ""}>
+                    <td className="p-2 border border-green-100 font-medium">{row.age}</td>
+                    <td className="p-2 border border-green-100 text-center">{row.male}</td>
+                    <td className="p-2 border border-green-100 text-center">{row.female}</td>
+                    <td className="p-2 border border-green-100 text-center">{row.goal}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-gray-500">
+            出典：厚生労働省
+            <a href="https://www.mhlw.go.jp/stf/newpage_44138.html" target="_blank" rel="noopener noreferrer" className="underline hover:no-underline">「日本人の食事摂取基準（2025年版）」</a>
+            たんぱく質の食事摂取基準（1日あたり）。妊娠中・授乳中は推奨量に付加量があります（妊娠初期は付加なし、中期+5g、後期+25g、授乳中+20g）。
+          </p>
+          <p>
+            表の右端の「目標量」は、1日の摂取カロリーのうちタンパク質から摂る割合の目安です。タンパク質は1gあたり4kcalなので、たとえば1日1,800kcalなら
+            <strong>約59〜90g</strong>
+            （1,800kcal×13〜20%÷4）が目標量の範囲になります。
+          </p>
+          <p>
+            推奨量は年齢でほとんど変わりません。一方で目標量の下限は、50歳以上で14%、65歳以上で15%と少しずつ上がります。年齢を重ねるほど、食事に占めるタンパク質の割合を意識したほうがよい、ということです。
+          </p>
+        </div>
+      </section>
+
+      <hr className="border-green-100" />
+
+      <section>
         <h2 id="standard" className="text-xl font-bold text-green-700 mb-4 pb-2 border-b border-green-100">
           「推奨量」と「減量中の目安」は別物
         </h2>
@@ -184,9 +257,10 @@ export default function ProteinIntake() {
             </div>
           </div>
           <p>
-            この記事で挙げる「体重×1.2〜1.6g」は、後者の実務的な目安です。
-            <strong>公的基準を超える設定なので、腎臓に持病がある方は必ず主治医に相談してください</strong>
-            。制限を受けている方には当てはまりません。
+            この記事で挙げる「体重×1.2〜1.6g」は、後者の実務的な目安です。たとえば体重60kgの男性（18〜64歳）なら、推奨量の65gに対して減量中の目安は72〜96gになります。
+            カロリーを減らしているぶん、タンパク質の割合は上の表の目標量（エネルギー比）の上限20%に近づき、超えることもあります。減量中の一時的な設定と考え、カロリーを戻す段階で割合も表の範囲に戻すのが無難です。
+            <strong>推奨量より多めの設定なので、腎臓に持病がある方は必ず主治医に相談してください</strong>
+            。タンパク質の制限を受けている方には当てはまりません。
           </p>
         </div>
       </section>
@@ -229,6 +303,7 @@ export default function ProteinIntake() {
               </tbody>
             </table>
           </div>
+          <p className="text-sm text-gray-500">筋トレをしている人は、体重×1.6〜2.0gの範囲で考えてください。</p>
           <p className="text-sm bg-yellow-50 border border-yellow-100 rounded-lg p-3 text-yellow-800">
             ⚠️ ここでいう「タンパク質○g」は<strong>肉の重さではありません</strong>。鶏むね肉100gに含まれるタンパク質は約23g。「タンパク質70g＝鶏むね肉300g程度」というイメージです。
           </p>
@@ -281,7 +356,7 @@ export default function ProteinIntake() {
           1日の組み立て例
         </h2>
         <div className="space-y-4">
-          <p>体重70kg・目標84gの場合の、現実的な組み立てです。</p>
+          <p>体重70kg・目安84gの場合の、現実的な組み立てです。</p>
           <div className="space-y-3">
             {[
               { meal: "朝食", menu: "卵2個＋納豆1パック＋ごはん", p: "約24g" },
@@ -358,11 +433,11 @@ export default function ProteinIntake() {
 
       <section>
         <h2 id="protein-powder" className="text-xl font-bold text-green-700 mb-4 pb-2 border-b border-green-100">
-          プロテインは必要？不要？
+          プロテインは必要？1日何杯まで？
         </h2>
         <div className="space-y-4">
           <p>
-            結論は<strong>「食事で目標量を摂れるなら不要。摂れないなら便利な補助食品」</strong>。それ以上でも以下でもありません。
+            結論は<strong>「食事で1日の目安量を摂れるなら不要。摂れないなら便利な補助食品」</strong>。それ以上でも以下でもありません。
           </p>
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="bg-green-50 rounded-xl p-4 border border-green-100">
@@ -403,6 +478,25 @@ export default function ProteinIntake() {
             1杯で約20gのタンパク質が100kcal前後で摂れるので、
             <strong>「あと20g足りない」を埋める道具</strong>
             としては非常に優秀です。逆に言えば、それ以上の役割はありません。
+          </p>
+          <h3 className="font-bold text-gray-800 pt-2">1日何杯まで？足りない分から逆算する</h3>
+          <p>
+            「1日何杯まで」という決まった杯数はありません。杯数は
+            <strong>食事で足りない分から逆算</strong>
+            します。そのうえで、プロテインを含めた1日の合計は、この記事で挙げた上限（体重×2.0g）を超えないようにしてください。
+          </p>
+          <div className="bg-green-50 rounded-xl p-4 border border-green-100 space-y-2">
+            <p className="text-sm font-bold text-green-700">（1日の目安量 − 食事で摂れている量）÷ 1杯のタンパク質量（約20g）</p>
+            <p className="text-sm text-gray-600">
+              例：体重70kg・目安84g（×1.2）で、食事から60g摂れている場合
+              <br />
+              84g − 60g ＝ 24g → <strong>1杯（約20g）でほぼ埋まる</strong>
+            </p>
+          </div>
+          <p>
+            上の「1日の組み立て例」のように食事だけで目安量に届いているなら、0杯で構いません。朝食が薄い人でも、
+            <strong>1〜2杯で足りる</strong>
+            ことが多いです。1杯ごとに約100kcalが加わるので、飲むぶんは間食や主食で調整してください。1杯あたりのタンパク質量とカロリーは商品によって違うので、栄養成分表示で確認しましょう。
           </p>
         </div>
       </section>
@@ -455,6 +549,16 @@ export default function ProteinIntake() {
               <p className="font-bold text-gray-800 mb-1">4. 一気に増やさない</p>
               <p>50gだった人がいきなり120gを目指すと、胃腸が対応しきれずお腹を壊すことがあります。1日+20gずつ、1〜2週間かけて増やしてください。</p>
             </div>
+            <div>
+              <p className="font-bold text-gray-800 mb-1">5. 作れない日が多いなら、宅食に任せる</p>
+              <p>
+                料理が苦手な人や平日は帰りが遅い人は、主菜が入った冷凍の宅食を常備しておくのも手です。選ぶときは
+                <strong>1食あたりのタンパク質量が表示されているもの</strong>
+                にすると、その食事で何g摂れたかがすぐ分かります。費用や手間を自炊・コンビニと比べたいときは「
+                <a href="/column/meal-delivery-diet" className="text-green-700 underline hover:no-underline">ダイエットに宅食は高い？</a>
+                」を参考にしてください（記事末尾には、サクメシが提携している宅食サービスをPRとして載せています）。
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -469,7 +573,7 @@ export default function ProteinIntake() {
           <p>
             92kgから減量を始めた当初、
             <strong>1日のタンパク質は50g前後しかありませんでした</strong>
-            。朝はトーストとコーヒー、昼はうどんかパスタの単品、夜だけまともに肉を食べる。これで足りているつもりでいました。
+            。成人男性の推奨量（65g）にも届いていなかったことになります。朝はトーストとコーヒー、昼はうどんかパスタの単品、夜だけまともに肉を食べる。これで足りているつもりでいました。
           </p>
           <p>
             変えたのは2か所です。まず朝を卵と納豆に。次に昼の単品をやめて、サラダチキンかゆで卵を足すようにしました。
@@ -514,14 +618,14 @@ export default function ProteinIntake() {
         <div className="space-y-4">
           <ol className="space-y-2 bg-green-50 rounded-xl p-4 border border-green-100">
             <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">1.</span><span>減量中の目安は<strong>体重×1.2〜1.6g</strong>（筋トレするなら〜2.0g）</span></li>
-            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">2.</span><span>公的な<strong>推奨量とは別の設定</strong>。腎臓に持病がある方は医師に相談</span></li>
+            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">2.</span><span>公的な推奨量は<strong>成人男性60〜65g・成人女性50g</strong>。減量中の目安はこれより多い設定なので、腎臓に持病がある方は医師に相談</span></li>
             <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">3.</span><span><strong>主食からはほとんど摂れない</strong>。麺・丼の単品は10g前後にしかならない</span></li>
             <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">4.</span><span>不足の原因は<strong>だいたい朝食</strong>。ここで20g摂れると1日が楽になる</span></li>
             <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">5.</span><span><strong>調理不要のもの</strong>（卵・缶詰・納豆・ヨーグルト）を常備する</span></li>
-            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">6.</span><span>プロテインは<strong>足りない分を埋める道具</strong>。1日20gずつ段階的に増やす</span></li>
+            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">6.</span><span>プロテインは<strong>足りない分を埋める道具</strong>。杯数は不足分から逆算し、多くの人は0〜2杯で十分</span></li>
           </ol>
           <p>
-            まずは3日でいいので、今のタンパク質量を記録してみてください。ほとんどの人が、思っているより30〜40g少ないはずです。
+            まずは3日でいいので、今のタンパク質量を記録してみてください。多くの人が、思っているより少ないことに気づくはずです。
           </p>
           <p>
             サクメシで食事プランを作ると、体格と目標に合わせたタンパク質量を計算して、それを満たす1週間分のメニューまで提案します。

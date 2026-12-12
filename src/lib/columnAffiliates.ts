@@ -14,7 +14,7 @@ export interface ColumnAffiliate {
 
 export const COLUMN_AFFILIATES: Record<string, ColumnAffiliate> = {
   "protein-intake": {
-    lead: "食事だけでタンパク質の目標量に届かない日はプロテインで足し、鶏むね肉を低温調理で作り置きしておくと続けやすくなります。",
+    lead: "食事だけでタンパク質の目安量に届かない日はプロテインで足し、鶏むね肉を低温調理で作り置きしておくと続けやすくなります。",
     items: ["whey-protein", "boniq"],
   },
   "workout-meal-timing": {
