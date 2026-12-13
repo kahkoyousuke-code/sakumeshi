@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ColumnShell from "@/components/column/ColumnShell";
 import ColumnFigure from "@/components/column/ColumnFigure";
+import MealDeliveryLinks from "@/components/column/MealDeliveryLinks";
 import { columnMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = columnMetadata("meal-delivery-diet", {
@@ -247,7 +248,7 @@ export default function MealDeliveryDiet() {
       faqs={FAQS}
     >
       <p className="text-xs text-gray-500 bg-gray-50 rounded-lg px-3 py-2 border border-gray-200">
-        この記事には広告（PR）を含みます。本文で例に使っているマッスルデリとワタミの宅食ダイレクトはサクメシの提携先で、記事の下で紹介しています。価格や栄養価は各公式サイトの記載をもとにしており、運営者自身はどちらも利用していません。
+        この記事には広告（PR）を含みます。本文で例に使っているマッスルデリとワタミの宅食ダイレクトは、サクメシの提携先です。2社の比較表の下と記事の最後に広告リンクがあります。価格や栄養価は各公式サイトの記載をもとにしています。運営者自身は、どちらも利用していません。
       </p>
 
       {/* リード文 */}
@@ -561,6 +562,7 @@ export default function MealDeliveryDiet() {
           <p>
             たんぱく質をしっかりとりたい筋トレ中の人や、1食で数字を完結させたい人はマッスルデリのような高たんぱく型。費用を抑えたい人や、ごはんの量を自分で決めたい人はワタミのようなおかず型が向いています。
           </p>
+          <MealDeliveryLinks ids={["muscle-deli", "watami-direct"]} />
           <p>
             栄養成分表示の読み方に慣れていない人は、エネルギー（kcal）とたんぱく質の2つだけ見れば十分です。脂質や炭水化物まで細かく追うのは、慣れてからで構いません。
           </p>

@@ -396,7 +396,7 @@ export default function ResultPage() {
       </section>
 
       {/* 宅食（ASP アフィリエイト）：提携済みの案件があるときだけ表示 */}
-      <MealDeliveryBox className="bg-white rounded-2xl shadow-md p-6" />
+      <MealDeliveryBox goal={answers?.goal ?? goal} className="bg-white rounded-2xl shadow-md p-6" />
 
       {/* 買い物リスト */}
       <section className="bg-white rounded-2xl shadow-md p-6">
