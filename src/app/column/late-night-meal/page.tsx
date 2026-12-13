@@ -252,6 +252,12 @@ export default function LateNightMeal() {
             <a href="/column/salt-swelling" className="text-green-700 underline hover:no-underline">体重が一晩で2kg増えた｜むくみと塩分の関係</a>
             にまとめています。
           </p>
+          <p>
+            帰りの遅い日が続くなら、冷凍の宅食を買い置きしておく手もあります。1食あたりの費用は<a href="/column/meal-delivery-diet" className="text-green-700 underline hover:no-underline">ダイエットに宅食は高い？</a>で、自炊・コンビニと比べています。
+          </p>
+          <p>
+            カロリーの目安は上の「軽めセット」「しっかりセット」と同じです。夕方に何か食べた日は約300kcalまで、何も食べられなかった日は約450kcalまでにします。おかずだけの商品は、足すごはんの分も含めて数えてください。食塩相当量の表示も見ておくと安心です。
+          </p>
         </div>
       </section>
 

@@ -321,7 +321,13 @@ export default function NoExerciseDiet() {
             </div>
           </div>
           <p className="text-sm text-gray-500">
-            合計83g。特別なものは何も入っていません。<strong>毎食に1品ずつタンパク源を置く</strong>だけで、この水準には届きます。腎臓に持病がある方は、量について必ず主治医に相談してください。
+            合計83g。特別なものは何も入っていません。<strong>毎食に1品ずつタンパク源を置く</strong>だけで、この水準には届きます。
+          </p>
+          <p>
+            タンパク源を毎食そろえるのが難しいなら、足りない1食だけを高タンパクの宅食に置き換える方法もあります。ただし自炊やコンビニより割高なので、費用の差を<a href="/column/meal-delivery-diet" className="text-green-700 underline hover:no-underline">ダイエットに宅食は高い？</a>で確かめてから決めてください。
+          </p>
+          <p className="text-sm text-gray-500">
+            腎臓に持病がある方は、量について必ず主治医に相談してください。
           </p>
         </div>
       </section>

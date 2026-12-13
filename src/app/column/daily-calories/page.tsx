@@ -739,6 +739,9 @@ export default function DailyCalories() {
               <p className="text-sm text-gray-600">
                 ここが一番の関門。毎食カロリーを調べて組み立てるのは、まず続きません。仕組みで解決するのが正解。
               </p>
+              <p className="text-sm text-gray-600 mt-2">
+                作れない日は1食だけ、カロリー表示のある冷凍の宅食に置き換える手もあります。自炊より費用はかかるので、コンビニも含めた費用の差を<a href="/column/meal-delivery-diet" className="text-green-700 underline hover:no-underline">ダイエットに宅食は高い？</a>で確かめてみてください。
+              </p>
             </div>
           </div>
           <p>
