@@ -4,15 +4,16 @@ import ColumnFigure from "@/components/column/ColumnFigure";
 import { columnMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = columnMetadata("alcohol-diet", {
-  title: "お酒とダイエットの両立｜太りにくいお酒の選び方と飲み方ルール | サクメシ",
+  title: "お酒を飲んでも太らない方法は？焼酎・ウイスキーの選び方と量の目安 | サクメシ",
   description:
-    "ダイエット中のお酒との付き合い方を解説。お酒別のカロリーと純アルコール量の早見表、飲み会1回のカロリー試算、翌日のリカバリー方法、エンプティカロリーの正しい意味まで紹介します。",
+    "お酒を飲んでも太りにくくする方法は「量・種類・おつまみ」の3つ。ウイスキー・焼酎は減量中に向くのか、お酒別のカロリーと純アルコール量の早見表、飲み会1回のカロリー試算、翌日のリカバリーまで数字で解説します。",
 });
 
 const TOC = [
-  { id: "relation", label: "アルコールがダイエットに効く仕組み" },
+  { id: "relation", label: "アルコールがダイエットに影響する仕組み" },
   { id: "empty", label: "「エンプティカロリー」の本当の意味" },
   { id: "table", label: "お酒別カロリー・純アルコール早見表" },
+  { id: "spirits", label: "ウイスキー・焼酎は減量中に向く？" },
   { id: "amount", label: "どれくらいまでなら飲んでいい？" },
   { id: "simulation", label: "飲み会1回のカロリーを試算してみる" },
   { id: "rules", label: "飲み方の5つのルール" },
@@ -25,9 +26,9 @@ const TOC = [
 
 const DRINKS = [
   { name: "ハイボール（ウイスキー30ml）", kcal: "約70kcal", alc: "約10g", sugar: "0g", good: true },
-  { name: "焼酎 水割り（25度・100ml）", kcal: "約145kcal", alc: "約20g", sugar: "0g", good: true },
+  { name: "焼酎 水割り（25度の焼酎100ml）", kcal: "約140kcal", alc: "約20g", sugar: "0g", good: true },
   { name: "辛口ワイン（グラス120ml）", kcal: "約90kcal", alc: "約12g", sugar: "約2g", good: true },
-  { name: "糖質ゼロビール（350ml）", kcal: "約95kcal", alc: "約14g", sugar: "0g", good: true },
+  { name: "糖質ゼロビール（350ml・5%）", kcal: "約95kcal", alc: "約14g", sugar: "0g", good: true },
   { name: "生ビール 中ジョッキ（500ml）", kcal: "約200kcal", alc: "約20g", sugar: "約16g", good: false },
   { name: "日本酒 1合（180ml）", kcal: "約190kcal", alc: "約22g", sugar: "約8g", good: false },
   { name: "甘い缶チューハイ（350ml・7%）", kcal: "約200kcal", alc: "約20g", sugar: "約20g", good: false },
@@ -37,12 +38,20 @@ const DRINKS = [
 const RULES = [
   { rule: "空腹で飲み始めない", desc: "空腹だと酔いが早く回り、判断力が落ちるタイミングが前倒しになります。行く前にゆで卵1個やプロテイン1杯を入れておくだけで、頼むものがかなり変わります。" },
   { rule: "水と交互に飲む（チェイサー）", desc: "アルコールには利尿作用があり、飲むほど水分が失われます。1杯ごとに水を挟むと、脱水も飲みすぎも同時に抑えられます。翌日の残り方もはっきり違います。" },
-  { rule: "最初の1杯を決めておく", desc: "「とりあえず生」を「とりあえずハイボール」に変えるだけで、その日の総カロリーは数百kcal変わります。店に入る前に決めておくのがコツです。" },
+  { rule: "最初の1杯を決めておく", desc: "「とりあえず生」を「とりあえずハイボール」に変えるだけで、3杯飲むなら約400kcal（生ビール中600kcal→ハイボール210kcal）変わります。店に入る前に決めておくのがコツです。" },
   { rule: "〆の炭水化物は最初から予定に入れない", desc: "飲んだあとのラーメン・お茶漬けは、判断力が落ちた状態での追加600kcal前後です。断るのが難しいなら、店を出る時間を先に決めておくほうが確実です。" },
   { rule: "週に2日は飲まない日をつくる", desc: "肝臓を休める意味に加えて、「飲まない日が普通にある」状態を作っておくと、飲む日の量もコントロールしやすくなります。" },
 ];
 
 const FAQS = [
+  {
+    q: "お酒を飲んでも太らない方法は？",
+    a: "飲んだ分のカロリーがゼロになる方法はありません。ただ、太りにくくすることはできます。ポイントは3つです。①量は1日の純アルコール20g程度（ハイボール2杯）までにする。女性やお酒に弱い人はさらに少なめにする。②蒸留酒を無糖の割り材で飲む。③揚げ物と締めを頼まない。飲む日も、お酒とおつまみを含めて1日の目標カロリーの中に収めれば、体重は増えにくくなります。",
+  },
+  {
+    q: "ウイスキーと焼酎、ダイエット中はどっちがいい？",
+    a: "純アルコール量が同じなら、カロリーはほぼ同じです（純アルコール20gあたり、どちらも約140kcal）。どちらも糖質はゼロなので、差がつくのは割り方と飲む量です。ソーダや水で割って、ゆっくり飲めるほうを選んでください。",
+  },
   {
     q: "ハイボールなら何杯飲んでも太らない？",
     a: "太ります。糖質はゼロでもアルコール自体に約7kcal/gのエネルギーがあり、ハイボール1杯で約70kcalです。5杯なら350kcal——おにぎり2個分に相当します。糖質ゼロ＝カロリーゼロではありません。",
@@ -65,7 +74,7 @@ export default function AlcoholDiet() {
   return (
     <ColumnShell
       slug="alcohol-diet"
-      h1="お酒とダイエットの両立｜太りにくいお酒の選び方と飲み方ルール"
+      h1="お酒を飲んでも太らない方法は？焼酎・ウイスキーの選び方と飲み方ルール"
       toc={TOC}
       faqs={FAQS}
     >
@@ -79,16 +88,23 @@ export default function AlcoholDiet() {
           <strong>おつまみと締め</strong>だからです。
         </p>
         <p>この記事では、お酒別のカロリーと純アルコール量、飲み会1回の実際の試算、そして翌日のリカバリーまでを具体的にまとめます。</p>
+        <div className="bg-green-50 rounded-xl p-4 border border-green-100 text-sm space-y-1">
+          <p className="font-bold text-green-700">結論：お酒を飲んでも太りにくくする3つの方法</p>
+          <p>・<strong>量</strong>：1日の純アルコール20g程度まで（ビール中ジョッキ1杯・ハイボール2杯）。女性は少なめに</p>
+          <p>・<strong>種類</strong>：ウイスキーや焼酎などの蒸留酒を、ソーダや水など無糖の割り材で</p>
+          <p>・<strong>おつまみ</strong>：揚げ物と締めは頼まず、タンパク質と野菜を最初に注文する</p>
+          <p className="text-gray-500 pt-1">飲んだ分のカロリーが消えるわけではありません。ただ、お酒とおつまみを含めて1日の目標カロリーの中に収めれば、減量のペースは崩れにくくなります（カロリーとは別に、飲酒そのものの健康リスクは量に応じて上がります）。</p>
+        </div>
       </div>
 
       <hr className="border-green-100" />
 
       <section>
         <h2 id="relation" className="text-xl font-bold text-green-700 mb-4 pb-2 border-b border-green-100">
-          アルコールがダイエットに効く仕組み
+          アルコールがダイエットに影響する仕組み
         </h2>
         <div className="space-y-4">
-          <p>アルコールは1gあたり約7.1kcal。糖質・タンパク質の4kcalより高く、脂質の9kcalに近い数字です。そのうえで、飲酒には次のような影響があります。</p>
+          <p>アルコールは1gあたり約7kcal。糖質・タンパク質の4kcalより高く、脂質の9kcalに近い数字です。そのうえで、飲酒には次のような影響があります。</p>
           <div className="space-y-2">
             {[
               "肝臓はアルコールの分解を優先するため、その間ほかの代謝が後回しになる",
@@ -175,12 +191,49 @@ export default function AlcoholDiet() {
             </table>
           </div>
           <p className="text-sm text-gray-500">
-            ※ 商品や注ぎ方で幅があります。純アルコール量は「飲んだ量(ml) × 度数(%) ÷ 100 × 0.8」で計算できます。
+            ※ 日本食品標準成分表（八訂）増補2023年の値をもとに1杯の量で計算した目安です。商品や注ぎ方で幅があります。純アルコール量は「飲んだ量(ml) × 度数(%) ÷ 100 × 0.8」で計算できます。
           </p>
           <p>
             表を見ると分かるとおり、
             <strong>糖質が少ない＝カロリーが低い、ではありません</strong>
             。焼酎の水割りは糖質ゼロですが、量を飲めばビール並みのカロリーになります。度数が高い酒ほど、同じ量でもカロリーは高くなります。
+          </p>
+        </div>
+      </section>
+
+      <hr className="border-green-100" />
+
+      <section>
+        <h2 id="spirits" className="text-xl font-bold text-green-700 mb-4 pb-2 border-b border-green-100">
+          ウイスキー・焼酎は減量中に向く？
+        </h2>
+        <div className="space-y-4">
+          <p>
+            先に答えると、<strong>ビールや甘いチューハイよりは太りにくい選択肢です。ただし「割り方」と「量」が条件</strong>です。なお、「飲むと痩せるお酒」はありません。選べるのは「同じだけ飲んだときに太りにくいお酒」です。
+          </p>
+          <p>
+            ウイスキーや焼酎は蒸留酒なので糖質がゼロで、カロリーはほぼアルコールの分だけです。上の早見表の数字を
+            <strong>純アルコール20gあたり</strong>にそろえて比べると、差がはっきりします。
+          </p>
+          <div className="bg-green-50 rounded-xl p-4 border border-green-100 text-sm space-y-1">
+            <p className="font-bold text-green-700 mb-1">純アルコール約20gで比べると</p>
+            <p className="flex justify-between"><span>ハイボール 2杯（ウイスキー60ml）</span><span>約135kcal</span></p>
+            <p className="flex justify-between"><span>焼酎 水割り（25度の焼酎100ml）</span><span>約140kcal</span></p>
+            <p className="flex justify-between"><span>生ビール 中ジョッキ 1杯</span><span>約200kcal</span></p>
+            <p className="flex justify-between"><span>甘い缶チューハイ（350ml・7%）</span><span>約200kcal</span></p>
+          </div>
+          <p>
+            同じ純アルコール量なら、蒸留酒はビールや甘いチューハイより<strong>約3割カロリーが低い</strong>計算です。この差は糖質の分です。一方で、ウイスキーと焼酎のあいだにはほとんど差がありません。
+          </p>
+          <div className="bg-amber-50 rounded-xl p-4 border border-amber-100">
+            <p className="font-bold text-amber-800 text-sm mb-1">⚠ 蒸留酒で太る2つのパターン</p>
+            <ul className="space-y-1 text-sm text-gray-600">
+              <li>・<strong>甘い割り材を使う</strong>：ジンジャーエールやコーラで割ると、200mlで約70〜100kcalが上乗せされます。ソーダ・水・お湯・無糖のお茶で割れば上乗せはありません。居酒屋ならウーロンハイや緑茶ハイが糖質ゼロです。レモンサワーはシロップ入りの店が多いので、「甘くないもの」を頼むと確実です</li>
+              <li>・<strong>1杯あたりの量を少なく見積もる</strong>：缶ハイボール（7%・350ml）は1本で純アルコール約20g、9%の500ml缶なら約36gです。お店でもロックやストレートはダブル（60ml）で出ることが多く、1杯あたりの純アルコール量が多くなりがちです</li>
+            </ul>
+          </div>
+          <p>
+            減量中に選ぶなら、<strong>ハイボールか焼酎の水割り・お湯割りを、水を挟みながら2杯まで</strong>が目安です。「どの酒なら太らないか」より「何杯で止めるか」のほうが、結果への影響は大きくなります。焼酎の甲類・乙類（本格焼酎）の違いでもカロリーはほぼ変わりません。決め手は純アルコール量です。
           </p>
         </div>
       </section>
@@ -210,6 +263,7 @@ export default function AlcoholDiet() {
               "ビール中ジョッキ 1杯（500ml・5%）",
               "日本酒 1合弱（180ml・15%）",
               "ハイボール 2杯（ウイスキー30ml×2）",
+              "焼酎（25度）100ml",
               "ワイン グラス2杯弱（120ml×2）",
             ].map((m) => (
               <p key={m} className="text-sm text-gray-600 flex gap-2"><span className="text-green-500">・</span>{m}</p>
@@ -341,12 +395,16 @@ export default function AlcoholDiet() {
           飲んだ翌日のリカバリー
         </h2>
         <div className="space-y-4">
-          <p>飲んだ翌朝、体重が1〜2kg増えているのはよくあることです。ただしその大半は塩分とアルコールによる水分の増加で、脂肪ではありません。</p>
+          <p>
+            飲んだ翌朝、体重が1〜2kg増えているのはよくあることです。ただし、その大半は脂肪ではなく、塩分や糖質と一緒にため込んだ水分と、まだ消化しきれていない食べ物の重さです。塩分で何kgほど増えるかは
+            <a href="/column/salt-swelling#salt-math" className="text-green-700 underline hover:no-underline">塩分で体重が増える仕組み</a>
+            の早見表にまとめています。
+          </p>
           <div className="space-y-3">
             {[
               { title: "水をしっかり飲む", desc: "アルコールの利尿作用で失われた水分を戻します。むくみが気になるからと水を控えるのは逆効果です。" },
               { title: "朝食を抜かない", desc: "抜くと昼と夜に反動が来ます。卵・納豆・ヨーグルトなどタンパク質を入れておくほうが1日が安定します。" },
-              { title: "カリウムを含む食材を足す", desc: "野菜・果物・海藻・大豆製品など。ナトリウムの排出を助け、むくみが戻りやすくなります。" },
+              { title: "カリウムを含む食材を足す", desc: "野菜・果物・海藻・大豆製品など。ナトリウムの排出を助け、むくみが引きやすくなります。" },
               { title: "1日だけ極端に減らさない", desc: "「昨日食べすぎたから今日は絶食」は反動を生みます。前後2〜3日の合計で調整するくらいがちょうどいいです。" },
             ].map((item) => (
               <div key={item.title} className="bg-green-50 rounded-xl p-4 border border-green-100">
@@ -376,9 +434,14 @@ export default function AlcoholDiet() {
             。飲み会のたびに判断しなくて済むので、飲んだ週でも体重の動きが読みやすくなります。
           </p>
           <p>
-            3つのうち数字への影響が大きいのは締めです。お酒の種類を変えるより、
+            運営者が実際に2〜3ヶ月お酒をやめ、また飲むようになるまでの記録は
+            <a href="/column/quit-drinking-diet" className="text-green-700 underline hover:no-underline">酒を2〜3ヶ月やめて分かったこと</a>
+            にまとめています。
+          </p>
+          <p>
+            3つのうち、数字への影響が大きいのは締めです。お酒の種類を変えるより、
             <strong>飲み終わったあとに1食分を丸ごと上乗せしない</strong>
-            ほうが効きます。締めは時間帯も遅く、食べてすぐ寝ることになりやすいので、上乗せ分がそのまま残りやすくなります。
+            ほうが効きます。締めは時間帯が遅く、食べてすぐ寝ることになりがちなので、上乗せ分がそのまま残りやすくなります。
           </p>
         </div>
       </section>
@@ -407,18 +470,18 @@ export default function AlcoholDiet() {
         </h2>
         <div className="space-y-4">
           <ol className="space-y-2 bg-green-50 rounded-xl p-4 border border-green-100">
-            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">1.</span><span>アルコールは約<strong>7.1kcal/g</strong>。エンプティカロリー＝ゼロカロリーではない</span></li>
-            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">2.</span><span><strong>糖質ゼロでもカロリーはある</strong>。度数が高いほどカロリーも高い</span></li>
-            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">3.</span><span>目安は<strong>1日純アルコール20g程度</strong>（ビール中1杯・ハイボール2杯）</span></li>
-            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">4.</span><span>差がつくのは酒より<strong>揚げ物と締め</strong>。同じ3杯でも1,250kcal変わる</span></li>
+            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">1.</span><span>アルコールは約<strong>7kcal/g</strong>。エンプティカロリー＝ゼロカロリーではない</span></li>
+            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">2.</span><span><strong>糖質ゼロでもカロリーはある</strong>。ただし同じ純アルコール量なら、ウイスキー・焼酎はビールよりカロリーが約3割低い</span></li>
+            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">3.</span><span>目安は<strong>1日の純アルコール20g程度</strong>（ビール中1杯・ハイボール2杯）。女性はこれより少なめに</span></li>
+            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">4.</span><span>差がつくのは酒より<strong>揚げ物と締め</strong>。同じ3杯でも約1,250kcal変わる</span></li>
             <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">5.</span><span>最初に<strong>タンパク質と野菜</strong>を頼み、水を挟みながら飲む</span></li>
-            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">6.</span><span>翌日は<strong>水分とタンパク質</strong>。絶食で取り返そうとしない</span></li>
+            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">6.</span><span>翌日は<strong>水分とタンパク質</strong>をしっかりとる。絶食で取り返そうとしない</span></li>
           </ol>
           <p>
-            完全にやめるより、条件を決めて付き合うほうが結果的に長続きします。まずは次の飲み会で「1杯目」と「締めに行かない」の2つだけ決めてみてください。
+            完全にやめるより、条件を決めて付き合うほうが結果的に長続きします。まずは次の飲み会で「1杯目に何を頼むか」と「締めに行かない」の2つだけ決めてみてください。
           </p>
           <p>
-            自分の1日の目標カロリーが分かっていれば、飲み会にどれだけ使えるかも計算できます。サクメシで今の必要カロリーを出しておくと調整しやすくなります。
+            自分の1日の目標カロリーが分かっていれば、飲み会に何kcal使えるかも計算できます。サクメシで今の必要カロリーを出しておくと、調整しやすくなります。
           </p>
         </div>
       </section>

@@ -145,10 +145,10 @@ export const COLUMNS: ColumnMeta[] = [
   },
   {
     slug: "alcohol-diet",
-    title: "お酒とダイエットの両立｜太りにくいお酒の選び方",
-    description: "蒸留酒・飲み方ルール・おつまみ選びでダイエット中でもお酒を楽しむ",
+    title: "お酒を飲んでも太らない方法は？焼酎・ウイスキーの選び方と量の目安",
+    description: "量・種類・おつまみの3つで太りにくくする。ウイスキー・焼酎の向き不向きと飲み方ルール",
     date: "2026-05-09",
-    updated: "2026-09-13",
+    updated: "2026-12-19",
     emoji: "🍺",
     category: "eating-out",
     related: ["quit-drinking-diet", "eating-out", "diet-snacks"],
