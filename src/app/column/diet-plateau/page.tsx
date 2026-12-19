@@ -4,14 +4,15 @@ import ColumnShell from "@/components/column/ColumnShell";
 import { columnMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = columnMetadata("diet-plateau", {
-  title: "停滞期の乗り越え方｜体重が落ちなくなったらやるべきこと | サクメシ",
+  title: "ダイエットで体重が減らないのは停滞期？原因チェックと対処法 | サクメシ",
   description:
-    "ダイエットの停滞期はなぜ起きるのか、いつまで続くのかを解説。やってはいけないNG行動と、ダイエットブレイクなどの抜け出し方も紹介します。",
+    "ダイエット中に体重が減らないのは停滞期か、それ以外の原因か。見分け方と対処を表で整理し、停滞期が続く期間、やってはいけないこと、ダイエットブレイクなどの抜け出し方も解説します。",
 });
 
 const TOC = [
   { id: "what", label: "停滞期はなぜ起きる？" },
   { id: "check", label: "それ、本当に停滞期？【チェックリスト】" },
+  { id: "causes", label: "停滞期じゃないのに体重が減らない5つの原因" },
   { id: "hidden", label: "隠れカロリーの正体" },
   { id: "duration", label: "止まった期間別の対応" },
   { id: "ng", label: "停滞期にやってはいけないこと" },
@@ -36,7 +37,39 @@ const HIDDEN = [
   { item: "ヨーグルトにかけるはちみつ", kcal: "30〜60kcal" },
 ];
 
+const CAUSES = [
+  {
+    cause: "隠れカロリー",
+    sign: "調味料・飲み物・味見・もらい物を記録していない",
+    fix: "3日だけ、口に入れたものを全部記録する（次の「隠れカロリーの正体」を参照）",
+  },
+  {
+    cause: "週末の食べすぎ",
+    sign: "平日は予定どおりでも、土日の食事が崩れている",
+    fix: "記録する3日のうち1日を土日にする。平日の赤字を週末で帳消しにしていないか、1週間単位で考える",
+  },
+  {
+    cause: "目標カロリーが今の体重に合っていない",
+    sign: "開始時から5kg以上減ったのに、カロリーを見直していない",
+    fix: "今の体重で目標カロリーを計算し直す",
+  },
+  {
+    cause: "水分・むくみ",
+    sign: "前日に塩辛いものを食べた、生理前、筋トレを始めたばかり",
+    fix: "1日の数字で判断せず、1週間の平均で見る",
+  },
+  {
+    cause: "活動量が減った",
+    sign: "在宅の日が増えた、寒くて歩かなくなった",
+    fix: "運動を足す前に、歩く量など日常の動きを元に戻す",
+  },
+];
+
 const FAQS = [
+  {
+    q: "あまり食べていないのに体重が減らないのはなぜ？",
+    a: "多いのは、①食べた量を少なく見積もっている（調味料・飲み物・週末が抜けやすい）、②目標カロリーが今の体重や活動量に合っていない、のどちらかです。3日だけ全部記録して実際の量を確かめ、今の体重で目標カロリーを計算し直してください。むくみで減ったぶんが数字に表れていないこともあるので、体重は1週間の平均で見ます。",
+  },
   {
     q: "停滞期はどれくらい続く？",
     a: "2週間から1ヶ月程度が一般的です。ただし「本当の停滞期」の場合の話で、隠れカロリーや目標カロリーの設定ミスが原因なら、直すまでずっと続きます。まず原因の切り分けをしてください。",
@@ -51,7 +84,7 @@ const FAQS = [
   },
   {
     q: "何ヶ月も止まっている",
-    a: "それは停滞期ではなく、摂取と消費が釣り合っている状態です。体重が減ったぶん必要カロリーも下がっているので、今の体重で計算し直してください。多くの場合、原因はここにあります。",
+    a: "それは停滞期ではなく、摂取と消費が釣り合っている状態です。体重が減ったぶん必要カロリーも下がっているので、今の体重で計算し直してください。記録に見落としがないかも、あわせて確認してください。",
   },
 ];
 
@@ -79,19 +112,20 @@ export default function DietPlateau() {
   return (
     <ColumnShell
       slug="diet-plateau"
-      h1="停滞期の乗り越え方｜体重が落ちなくなったらやるべきこと"
+      h1="ダイエットで体重が減らないのは停滞期？原因チェックと対処法"
       toc={TOC}
       ctaLabel="サクメシで食事プランを見直す →"
       faqs={FAQS}
     >
       {/* リード文 */}
       <div className="space-y-4">
-        <p>「順調に落ちてた体重が、ピタッと止まった…」</p>
+        <p>「順調に落ちてた体重が、ピタッと止まった…」「始めたのに、そもそもなかなか減らない…」</p>
         <p>
-          ダイエットを続けていると、ほぼ必ず訪れるのが<strong>停滞期</strong>です。ここで多くの人が「もう痩せないんだ」と挫折します。
+          ダイエット中に体重が減らないとき、原因は大きく2つです。体が減った体重に慣れようとする<strong>停滞期</strong>か、
+          <strong>食べる量と必要な量がいつの間にか釣り合っている</strong>か。前者なら待てば抜けることが多いですが、後者は待っても減りません。
         </p>
         <p>
-          でも先に結論を言うと、<strong>停滞期は「順調に痩せている証拠」</strong>です。仕組みを知っていれば、焦らず淡々と乗り越えられます。
+          この記事では、まずどちらなのかをチェックリストで見分け、それぞれの対処を紹介します。
         </p>
       </div>
 
@@ -121,7 +155,7 @@ export default function DietPlateau() {
             ))}
           </div>
           <p>
-            タイミングの目安は<strong>体重の約5%が減った頃</strong>。70kgの人なら3.5kg減あたりで来ることが多く、期間は2週間〜1ヶ月程度が一般的です。つまり停滞期が来た＝それだけ順調に減ってきた証拠なんです。
+            タイミングは<strong>体重の約5%が減った頃</strong>（70kgの人なら3.5kg減あたり）、期間は2週間〜1ヶ月程度とよく言われます。はっきりした基準があるわけではありませんが、本当の停滞期が来たのなら、それまで順調に減ってきた証拠でもあります。
           </p>
         </div>
       </section>
@@ -137,7 +171,7 @@ export default function DietPlateau() {
           <div className="space-y-3">
             {[
               { q: "体重が2週間以上、まったく動いていない？", a: "1週間程度の足踏みは誤差の範囲。水分・便通・むくみで1〜2kgは普通に変動します。" },
-              { q: "摂取カロリーが増えていない？", a: "慣れてくると調味料・間食・味見が増えがち。3日だけ食べたものを全部記録すると発見があります。" },
+              { q: "摂取カロリーが増えていない？", a: "慣れてくると調味料・間食・味見が増えがち。下の表で原因を確認してください。" },
               { q: "「痩せた自分」の消費カロリーで計算し直した？", a: "体重が5kg減ったら必要カロリーも減ります。開始時の目標カロリーのままでは、いつか釣り合ってしまいます。" },
             ].map((item, i) => (
               <div key={i} className="bg-white rounded-xl border border-green-100 p-4">
@@ -146,7 +180,59 @@ export default function DietPlateau() {
               </div>
             ))}
           </div>
-          <p>3つすべて YES なら、本物の停滞期です。次の対処法に進みましょう。</p>
+          <p>
+            3つすべて YES なら、停滞期の可能性が高いです（対処は下の「停滞期を抜けるための5つの対処法」へ）。1つめが NO ならまだ誤差の範囲、2つめか3つめが NO なら、次の5つの原因のどれかを疑ってください。
+          </p>
+        </div>
+      </section>
+
+      <hr className="border-green-100" />
+
+      <section>
+        <h2 id="causes" className="text-xl font-bold text-green-700 mb-4 pb-2 border-b border-green-100">
+          停滞期じゃないのに体重が減らない5つの原因
+        </h2>
+        <div className="space-y-4">
+          <p>
+            体重がなかなか減らないからといって、停滞期とは限りません。むしろ多いのは、
+            <strong>食べる量と必要な量がいつの間にか釣り合っている</strong>
+            ケースです。当てはまるものがないか、上から順に確認してください。
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm border-collapse">
+              <thead>
+                <tr className="bg-green-50">
+                  <th className="text-left p-2 border border-green-100 font-semibold text-green-800">原因</th>
+                  <th className="text-left p-2 border border-green-100 font-semibold text-green-800">こんな人は要注意</th>
+                  <th className="text-left p-2 border border-green-100 font-semibold text-green-800">対処</th>
+                </tr>
+              </thead>
+              <tbody className="text-gray-600">
+                {CAUSES.map((c, i) => (
+                  <tr key={c.cause} className={i % 2 === 1 ? "bg-gray-50" : undefined}>
+                    <td className="p-2 border border-green-100 font-medium">{c.cause}</td>
+                    <td className="p-2 border border-green-100">{c.sign}</td>
+                    <td className="p-2 border border-green-100">{c.fix}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p>
+            上の3つ（隠れカロリー・週末・目標カロリー）は、どれも「思ったより食べている」か「必要量が下がった」かのどちらかです。今の体重での必要カロリーは
+            <a href="/column/daily-calories" className="text-green-700 underline hover:no-underline">1日の摂取・消費カロリーの目安</a>
+            で出せます。
+          </p>
+          <p>
+            むくみは塩分の影響が大きく、塩辛い食事の翌日に体重が増えることは珍しくありません（
+            <a href="/column/salt-swelling" className="text-green-700 underline hover:no-underline">塩分で体重が増える仕組み</a>
+            ）。日ごとの上下に振り回されないよう、
+            <a href="/column/weight-weekly-average" className="text-green-700 underline hover:no-underline">体重は1週間の平均で見る</a>
+            のがおすすめです。
+          </p>
+          <p className="text-sm bg-yellow-50 border border-yellow-100 rounded-lg p-3 text-yellow-800">
+            ⚠️ 記録も再計算もしたのに数ヶ月まったく減らない、むくみが続く、だるさや寒がりなど体調の変化もある場合は、甲状腺の病気や服用中の薬が影響している場合もあります。自己判断で食事をさらに減らさず、医療機関に相談してください。
+          </p>
         </div>
       </section>
 
@@ -252,7 +338,7 @@ export default function DietPlateau() {
           {[
             { habit: "さらにカロリーを減らす", desc: "省エネモードの体をさらに飢餓に追い込むと、代謝がもっと下がる悪循環に。停滞期の追いカロリーカットは逆効果。" },
             { habit: "毎日体重計に一喜一憂する", desc: "停滞期の体重は本当に動かない。数字を見てストレスを溜めるくらいなら、週1回の測定に切り替えるのもアリ。" },
-            { habit: "ヤケ食い・ダイエット中断", desc: "「どうせ痩せないし」で食べると、省エネモードの体は効率よく脂肪を溜める。一番もったいないパターン。" },
+            { habit: "ヤケ食い・ダイエット中断", desc: "「どうせ痩せないし」と食べてしまうと、落とした体重が戻りやすい。一番もったいないパターン。" },
           ].map((item) => (
             <div key={item.habit} className="bg-red-50 rounded-xl p-4 border border-red-100">
               <p className="font-bold text-red-700 text-sm mb-1">❌ {item.habit}</p>
@@ -271,9 +357,9 @@ export default function DietPlateau() {
         <div className="space-y-5">
           <div className="space-y-4">
             <div>
-              <p className="font-bold text-gray-800 mb-1">1. 何も変えずに続ける（最有力）</p>
+              <p className="font-bold text-gray-800 mb-1">1. 何も変えずに続ける（チェックリストで停滞期と判断できた場合）</p>
               <p>
-                拍子抜けするかもしれませんが、これが一番の正解。停滞期は<strong>待てば必ず抜けます</strong>。体が新しい体重に慣れれば、また落ち始めます。「体が調整中なんだな」と割り切って淡々と続けましょう。
+                拍子抜けするかもしれませんが、停滞期と判断できたなら、まずはこれ。体が新しい体重に慣れれば、<strong>また落ち始めることが多い</strong>です。「体が調整中なんだな」と割り切って淡々と続けましょう。ただし1ヶ月以上動かなければ、2の再計算に進んでください。
               </p>
             </div>
             <div>
@@ -511,8 +597,8 @@ export default function DietPlateau() {
         </h2>
         <div className="space-y-4">
           <ol className="space-y-2 bg-green-50 rounded-xl p-4 border border-green-100">
-            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">1.</span><span><strong>停滞期は順調に痩せている証拠</strong>（体重の5%減あたりで来る）</span></li>
-            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">2.</span><span>まず<strong>3日間の記録で隠れカロリー</strong>を確認する。原因の大半はここ</span></li>
+            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">1.</span><span>体重が減らない原因は<strong>停滞期か、食べる量と必要量の釣り合い</strong>のどちらか</span></li>
+            <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">2.</span><span>まず<strong>3日間の記録で隠れカロリー</strong>を、次に<strong>今の体重での目標カロリー</strong>を確認する。原因の多くはこの2つ</span></li>
             <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">3.</span><span>1週間は誤差、2〜3週で確認、<strong>1ヶ月で再計算</strong></span></li>
             <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">4.</span><span>基本は<strong>変えずに待つ</strong>。追いカロリーカットは逆効果</span></li>
             <li className="flex gap-2 text-sm"><span className="font-bold text-green-700 shrink-0">5.</span><span>体重が止まっても<strong>腹囲・写真・服のサイズ</strong>は動いている</span></li>

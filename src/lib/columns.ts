@@ -175,10 +175,10 @@ export const COLUMNS: ColumnMeta[] = [
   },
   {
     slug: "diet-plateau",
-    title: "停滞期の乗り越え方｜体重が落ちなくなったらやるべきこと",
-    description: "停滞期が起きる理由と対処法、チートデイの正しいやり方を解説",
+    title: "ダイエットで体重が減らないのは停滞期？原因チェックと対処法",
+    description: "体重が減らない原因を停滞期とそれ以外に分けて見分け方と対処を解説",
     date: "2026-07-19",
-    updated: "2026-09-13",
+    updated: "2026-12-19",
     emoji: "⛰️",
     category: "trouble",
     related: ["lose-3kg-month", "salt-swelling", "no-rebound"],
